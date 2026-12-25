@@ -1,0 +1,155 @@
+.card {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.figure {
+  margin: 0;
+}
+
+.artwork {
+  --bottle-glass: var(--color-iris-glass);
+  --bottle-liquid: var(--color-iris-liquid);
+  --bottle-liquid-light: var(--color-iris-liquid-highlight);
+
+  position: relative;
+  display: grid;
+  min-height: 21rem;
+  aspect-ratio: 0.88;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 48% 48% var(--radius-soft) var(--radius-soft) / 37% 37%
+    var(--radius-soft) var(--radius-soft);
+  background: var(--color-iris-wash);
+  color: var(--color-ink);
+}
+
+.artwork::before {
+  position: absolute;
+  width: 66%;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-paper-highlight);
+  border-radius: 50%;
+  content: "";
+}
+
+.amber {
+  --bottle-glass: var(--color-amber-glass);
+  --bottle-liquid: var(--color-amber-liquid);
+  --bottle-liquid-light: var(--color-amber-liquid-highlight);
+
+  background: var(--color-amber-wash);
+}
+
+.rose {
+  --bottle-glass: var(--color-rose-glass);
+  --bottle-liquid: var(--color-rose-liquid);
+  --bottle-liquid-light: var(--color-rose-liquid-highlight);
+
+  background: var(--color-rose-wash);
+}
+
+.moss {
+  --bottle-glass: var(--color-moss-glass);
+  --bottle-liquid: var(--color-moss-liquid);
+  --bottle-liquid-light: var(--color-moss-liquid-highlight);
+
+  background: var(--color-moss-wash);
+}
+
+.blue {
+  --bottle-glass: var(--color-blue-glass);
+  --bottle-liquid: var(--color-blue-liquid);
+  --bottle-liquid-light: var(--color-blue-liquid-highlight);
+
+  background: var(--color-blue-wash);
+}
+
+.number,
+.concentration {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-5);
+  color: var(--color-muted-on-artwork);
+  font-size: 0.59rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.number {
+  left: var(--space-5);
+}
+
+.concentration {
+  right: var(--space-5);
+}
+
+.caption {
+  padding: var(--space-5) var(--space-1) 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.volume {
+  margin-bottom: var(--space-2);
+  color: var(--color-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.titleRow h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.captionNumber {
+  padding-top: var(--space-4);
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin-top: var(--space-3);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.notes li {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-ink);
+  font-size: 0.68rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .artwork svg {
+    transform: translateY(-0.3rem) scale(1.055);
+  }
+}
+
+@media (min-width: 740px) {
+  .artwork {
+    min-height: 27rem;
+  }
+}

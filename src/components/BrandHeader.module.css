@@ -1,0 +1,47 @@
+.header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: var(--content-width);
+  min-height: 5.5rem;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.signature {
+  color: var(--color-muted);
+  font-size: 0.63rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.navigation {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-5);
+  font-size: 0.72rem;
+}
+
+.navigation a {
+  transition: color 180ms ease;
+}
+
+.navigation a:hover {
+  color: var(--color-accent);
+}
+
+.navigation a span {
+  margin-left: var(--space-1);
+}
+
+@media (max-width: 560px) {
+  .header {
+    grid-template-columns: 1fr auto;
+    min-height: 4.5rem;
+  }
+
+  .signature,
+  .aboutLink {
+    display: none;
+  }
+}
